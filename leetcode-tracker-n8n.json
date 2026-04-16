@@ -1,0 +1,196 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1M9sGpNWQNUb1H31_Cyz4eVRofFK88Cl8JhGMdkHy390",
+          "mode": "list",
+          "cachedResultName": "DSA_Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M9sGpNWQNUb1H31_Cyz4eVRofFK88Cl8JhGMdkHy390/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M9sGpNWQNUb1H31_Cyz4eVRofFK88Cl8JhGMdkHy390/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date_solved ": "={{ $now }}",
+            "problem_title ": "={{$json.problem_title}}",
+            "difficulty ": "Easy",
+            "language ": "Python",
+            "solution_link": "https://leetcode.com/problems/two-sum/"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "date_solved ",
+              "displayName": "date_solved ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "problem_title ",
+              "displayName": "problem_title ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "difficulty ",
+              "displayName": "difficulty ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "language ",
+              "displayName": "language ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "solution_link",
+              "displayName": "solution_link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        496,
+        -208
+      ],
+      "id": "01f95719-f08e-494a-a0e9-585d056c0734",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "qY6brjBOZ5Dwlxaa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Form Title: DSA Tracker Form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Problem Title",
+              "fieldName": "problem_title"
+            },
+            {
+              "fieldLabel": "Difficulty",
+              "fieldType": "dropdown",
+              "fieldName": "difficulty",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Easy"
+                  },
+                  {
+                    "option": "Medium"
+                  },
+                  {
+                    "option": "Hard"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Language",
+              "fieldType": "dropdown",
+              "fieldName": "language",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Python"
+                  },
+                  {
+                    "option": "Java"
+                  },
+                  {
+                    "option": "C"
+                  },
+                  {
+                    "option": "C++"
+                  },
+                  {
+                    "option": "JavaScript"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Solution Link",
+              "fieldName": "solution_link",
+              "placeholder": "LeetCode Link"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        64
+      ],
+      "id": "df2f728e-15e9-4cd6-8d8a-40838838df02",
+      "name": "On form submission",
+      "webhookId": "0f8c4ea3-c213-4e73-8fb7-26339cb41860"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "8fe244ca-a46a-46e0-8077-a714e3c954bc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f9e8a8a1851b4045a0b0c7c530005e9f85830f3ebf41dd8d415b0fea3dbc8896"
+  },
+  "id": "q78cWkeMPYRNg0ETtD8it",
+  "tags": []
+}
